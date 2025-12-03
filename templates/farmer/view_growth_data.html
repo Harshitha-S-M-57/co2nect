@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Growth Data | CO2NECT</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+
+    <nav class="bg-white shadow-md border-2 border-green-700">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <h1 class="text-3xl font-bold text-green-700">CO2CONNECT</h1>
+
+            <div class="flex space-x-6">
+                <a href="/farmer_dashboard" class="text-blue-600 font-semibold hover:underline">
+                    ← Back to Dashboard
+                </a>
+                <a href="/" class="text-red-600 font-semibold hover:underline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="text-center mt-10">
+        <h2 class="text-4xl font-bold text-green-700">My Algae Growth Data</h2>
+        <p class="text-gray-600 mt-2">View your CO₂ conversion and credits generated</p>
+    </div>
+
+
+    <div class="max-w-6xl mx-auto bg-white mt-10 p-8 rounded-xl shadow-lg border-2 border-green-700">
+
+        {% if records|length == 0 %}
+        <p class="text-center text-gray-600 text-lg py-4">No growth data found.</p>
+        {% else %}
+
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="bg-green-700 text-white text-left">
+                        <th class="p-4">Algae (kg)</th>
+                        <th class="p-4">CO₂ (Tons)</th>
+                        <th class="p-4">Credits</th>
+                        <th class="p-4">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in records %}
+                    <tr class="border-b hover:bg-green-50">
+                        <td class="p-4">{{ row.algae_kg }}</td>
+                        <td class="p-4">{{ row.co2_tons }}</td>
+                        <td class="p-4">{{ row.credits }}</td>
+                        <td class="p-4">{{ row.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% endif %}
+    </div>
+
+
+
+</body>
+
+</html>

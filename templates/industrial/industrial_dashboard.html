@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Dashboard | CO2NECT</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Count Animation */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- NAV BAR -->
+    <nav class="bg-white shadow-md border-2 border-green-700">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <h1 class="text-3xl font-bold text-green-700">CO2NECT</h1>
+
+            <div class="flex items-center space-x-6">
+                <span class="text-lg font-semibold text-gray-700">
+                    Welcome, {{ name }}
+                </span>
+
+                <a href="/" class="text-red-600 font-semibold hover:underline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- TITLE -->
+    <div class="max-w-7xl mx-auto text-center mt-12">
+        <h2 class="text-4xl font-bold text-green-700">Industrialist Dashboard</h2>
+        <p class="text-gray-600 mt-2 text-lg">Manage your industry activities and carbon credits</p>
+    </div>
+
+    <!-- TOTAL CREDITS BOX -->
+    <div class="max-w-4xl mx-auto mt-10">
+        <div class="bg-white shadow-lg rounded-xl p-8 flex items-center justify-center">
+
+            <div class="text-center">
+                <h3 class="text-3xl font-bold text-green-700 mb-2">Total Credits Purchased</h3>
+
+                <!-- Animated Count -->
+                <div id="creditCounter" class="text-5xl font-extrabold text-green-900 animate-pulse"
+                    style="animation: countUp 1s ease-out">
+                    0
+                </div>
+
+                <p class="text-gray-600 mt-2 text-lg">Credits accumulated through transactions</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DASHBOARD GRID -->
+    <div class="max-w-6xl mx-auto mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <a href="/industrial/manage_profile"
+            class="bg-white rounded-xl shadow-lg p-8 text-center hover:bg-green-100 transition duration-300">
+            <img src="static/images/456212.png" class="w-20 mx-auto mb-4">
+            <h3 class="text-2xl font-semibold text-green-700">Manage Profile</h3>
+            <p class="text-gray-600 mt-2">Update company info & contact details</p>
+        </a>
+
+        <a href="/industrial/request_credits"
+            class="bg-white rounded-xl shadow-lg p-8 text-center hover:bg-green-100 transition duration-300">
+            <img src="static/images/684831.png" class="w-20 mx-auto mb-4">
+            <h3 class="text-2xl font-semibold text-green-700">Request Credits</h3>
+            <p class="text-gray-600 mt-2">Request CO₂ credits from farmers</p>
+        </a>
+
+        <a href="/industrial/credit_transactions"
+            class="bg-white rounded-xl shadow-lg p-8 text-center hover:bg-green-100 transition duration-300">
+            <img src="static/images/3281306.png" class="w-20 mx-auto mb-4">
+            <h3 class="text-2xl font-semibold text-green-700">Credit Transactions</h3>
+            <p class="text-gray-600 mt-2">View all your credit purchase history</p>
+        </a>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-green-800 text-white text-center py-4 mt-16">
+        © 2025 CO2NECT — All Rights Reserved.
+    </footer>
+
+    <!-- Count-Up Script -->
+    <script>
+        let totalCredits = {{ total_credits }};
+        let counter = document.getElementById("creditCounter");
+        let count = 0;
+
+        let speed = totalCredits < 50 ? 80 : 15;  // Faster for larger numbers
+
+        let interval = setInterval(() => {
+            if (count < totalCredits) {
+                count++;
+                counter.textContent = count;
+            } else {
+                clearInterval(interval);
+            }
+        }, speed);
+    </script>
+
+</body>
+
+</html>

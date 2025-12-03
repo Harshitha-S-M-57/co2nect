@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CO2NECT | Home</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Count Animation */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-md border-2 border-green-700">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <h1 class="text-3xl font-bold text-green-700">CO2NECT</h1>
+
+            <ul class="flex space-x-8 text-lg font-medium text-gray-700">
+                <li><a href="/" class="hover:text-green-600 duration-300">Home</a></li>
+                <li><a href="/farmer_signup" class="hover:text-green-600 duration-300">Farmer Signup</a></li>
+                <li><a href="/industrial_signup" class="hover:text-green-600 duration-300">Industrialist Signup</a></li>
+                <li><a href="/consumer_signup" class="hover:text-green-600 duration-300">Consumer Signup</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg h-[60vh] flex flex-col justify-center items-center text-center text-white px-6"
+        style="background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('../static/images/photo-1501004318641-b39e6451bec6.jpeg') center/cover;">
+
+        <h2 class="text-5xl font-bold mb-4 drop-shadow-lg">Welcome to CO2NECT</h2>
+        <p class="text-xl max-w-2xl drop-shadow-md">
+            Connecting Farmers, Industries, and Consumers for a greener planet.
+        </p>
+    </section>
+
+    <!-- 3 LOGIN CARDS -->
+    <section class="max-w-6xl mx-auto mt-12 px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Farmer -->
+            <a href="/farmer_login">
+                <div
+                    class="bg-white shadow-lg rounded-xl p-8 text-center hover:-translate-y-2 transition-transform duration-300 hover:shadow-2xl">
+                    <div class="text-5xl mb-4">👨‍🌾</div>
+                    <h3 class="text-2xl font-semibold text-green-700">Farmer Login</h3>
+                </div>
+            </a>
+
+            <!-- Industrialist -->
+            <a href="/industrial_login">
+                <div
+                    class="bg-white shadow-lg rounded-xl p-8 text-center hover:-translate-y-2 transition-transform duration-300 hover:shadow-2xl">
+                    <div class="text-5xl mb-4">🏭</div>
+                    <h3 class="text-2xl font-semibold text-green-700">Industrialist Login</h3>
+                </div>
+            </a>
+
+            <!-- Consumer -->
+            <a href="/consumer_login">
+                <div
+                    class="bg-white shadow-lg rounded-xl p-8 text-center hover:-translate-y-2 transition-transform duration-300 hover:shadow-2xl">
+                    <div class="text-5xl mb-4">🛒</div>
+                    <h3 class="text-2xl font-semibold text-green-700">Consumer Login</h3>
+                </div>
+            </a>
+
+           <!-- <a href="#">
+                <div
+                    class="bg-white shadow-lg rounded-xl p-8 text-center hover:-translate-y-2 transition-transform duration-300 hover:shadow-2xl">
+                    <div class="text-5xl mb-4">➕</div>
+                    <h3 class="text-2xl font-semibold text-green-700">TOTAL CREDITS| {{sumcredits[0]}}</h3>
+                </div>
+            </a>-->
+
+             <!-- TOTAL CREDITS BOX -->
+    
+            <div class="text-center">
+                <h3 class="text-3xl font-bold text-green-700 mb-2">Total Credits</h3>
+
+                <!-- Animated Count -->
+                <div id="creditCounter" class="text-5xl font-extrabold text-green-900 animate-pulse"
+                    style="animation: countUp 1s ease-out">
+                    0
+                </div>
+
+                
+            </div>
+
+        
+    
+
+            <!--<a href="#">
+                <div
+                    class="bg-white shadow-lg rounded-xl p-8 text-center hover:-translate-y-2 transition-transform duration-300 hover:shadow-2xl">
+                    <div class="text-5xl mb-4">🍃</div>
+                    <h3 class="text-2xl font-semibold text-green-700">Co2| {{sumcredits[0]}} mt</h3>
+                </div>
+            </a>-->
+
+            <div class="text-center">
+                <h3 class="text-3xl font-bold text-green-700 mb-2">Total Co2</h3>
+
+                <!-- Animated Count -->
+                <div id="creditCounter" class="text-5xl font-extrabold text-green-900 animate-pulse"
+                    style="animation: countUp 1s ease-out">
+                    0
+                </div>
+
+                <!--<p class="text-gray-600 mt-2 text-lg">Co2 </p>-->
+            </div>
+
+        
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="mt-20 bg-white py-16 px-6 text-center shadow-inner">
+        <h2 class="text-4xl font-bold text-green-700 mb-6">About CO2NECT</h2>
+        <p class="max-w-3xl mx-auto text-gray-700 text-lg leading-relaxed">
+            CO2NECT is a platform that connects farmers, industries, and consumers to promote sustainable
+            practices and reduce carbon footprint. Our goal is to create a greener, cleaner future by enabling
+            data sharing, eco-friendly pledges, and a sustainable marketplace.
+        </p>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="mt-16 bg-green-50 py-12 px-6 text-center">
+        <h3 class="text-3xl font-bold text-green-700 mb-4">CONTACT US</h3>
+        <p class="text-gray-700 text-lg">Email: support@co2nect.com</p>
+        <p class="text-gray-700 text-lg">Phone: +91 9876543210</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-green-800 text-white text-center py-4 mt-10">
+        © 2025 CO2NECT — All Rights Reserved.
+    </footer>
+
+    <script>
+        let totalCredits = {{ sumcredits }};
+        let counter = document.getElementById("creditCounter");
+        let count = 0;
+
+        let speed = totalCredits < 50 ? 80 : 15;  // Faster for larger numbers
+
+        let interval = setInterval(() => {
+            if (count < totalCredits) {
+                count++;
+                counter.textContent = count;
+            } else {
+                clearInterval(interval);
+            }
+        }, speed);
+    </script>
+
+</body>
+
+</html>
