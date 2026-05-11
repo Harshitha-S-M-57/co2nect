@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <style>
+    .box { fill:#ecfef6; stroke:#9ae6b4; stroke-width:2; rx:12; }
+    .box-backend { fill:#f0f9ff; stroke:#7dd3fc; }
+    .box-ai { fill:#fff7ed; stroke:#ffedd5; }
+    .box-db { fill:#fff1f1; stroke:#fecaca; }
+    .label { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; font-size:16px; fill:#064e3b; font-weight:700 }
+    .sub { font-size:13px; fill:#0f766e; font-weight:600 }
+    .note { font-size:12px; fill:#374151 }
+    .arrow { stroke:#0f766e; stroke-width:2; marker-end: url(#arrowhead); }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0f766e" />
+    </marker>
+  </defs>
+
+  <!-- Browser -->
+  <rect class="box" x="40" y="40" width="220" height="70" rx="10"/>
+  <text class="label" x="150" y="70" text-anchor="middle">Browser / React SPA</text>
+
+  <!-- Frontend -->
+  <rect class="box" x="320" y="40" width="260" height="90" rx="12"/>
+  <text class="label" x="450" y="68" text-anchor="middle">Frontend</text>
+  <text class="sub" x="450" y="88" text-anchor="middle">Vite • React (dev:5173)</text>
+
+  <!-- Backend -->
+  <rect class="box box-backend" x="640" y="40" width="300" height="110" rx="12"/>
+  <text class="label" x="790" y="72" text-anchor="middle">Backend</text>
+  <text class="sub" x="790" y="96" text-anchor="middle">Node + Express (Port 4000)</text>
+
+  <!-- MySQL -->
+  <rect class="box box-db" x="980" y="40" width="180" height="90" rx="12"/>
+  <text class="label" x="1070" y="72" text-anchor="middle">MySQL</text>
+  <text class="sub" x="1070" y="92" text-anchor="middle">Port 3306</text>
+
+  <!-- AI Service -->
+  <rect class="box box-ai" x="760" y="190" width="260" height="90" rx="12"/>
+  <text class="label" x="890" y="218" text-anchor="middle">AI Service</text>
+  <text class="sub" x="890" y="238" text-anchor="middle">Flask (Port 5000)</text>
+  <text class="note" x="890" y="258" text-anchor="middle">loads: algaemodel.pkl / algeas.csv</text>
+
+  <!-- Static -->
+  <rect class="box" x="320" y="190" width="260" height="70" rx="12"/>
+  <text class="label" x="450" y="224" text-anchor="middle">Static</text>
+  <text class="sub" x="450" y="244" text-anchor="middle">/uploads • /static (served by backend)</text>
+
+  <!-- Arrows -->
+  <line class="arrow" x1="260" y1="75" x2="320" y2="75" />
+  <line class="arrow" x1="580" y1="75" x2="640" y2="75" />
+  <line class="arrow" x1="940" y1="75" x2="980" y2="75" />
+
+  <!-- Backend to AI -->
+  <line class="arrow" x1="800" y1="150" x2="890" y2="190" />
+  <line class="arrow" x1="890" y1="280" x2="800" y2="280" />
+
+  <!-- Backend to Static -->
+  <line class="arrow" x1="760" y1="120" x2="580" y2="220" />
+
+  <!-- Note near backend -->
+  <text class="note" x="790" y="160" text-anchor="middle">Session auth, uploads, product APIs, sale-chain</text>
+
+  <!-- Title -->
+  <text class="label" x="600" y="340" text-anchor="middle" font-size="18">CO2NECT - System Architecture</text>
+
+  <!-- Footer: Deployment group -->
+  <rect x="80" y="360" width="1040" height="220" fill="#ffffff" stroke="#e6f4ed" rx="10"/>
+  <text class="sub" x="120" y="390">Deployment:</text>
+  <text class="note" x="120" y="410">Local dev: MySQL, AI service, Backend, Frontend</text>
+  <text class="note" x="120" y="430">Prod: Docker Compose or host frontend as static build + managed DB</text>
+
+</svg>
