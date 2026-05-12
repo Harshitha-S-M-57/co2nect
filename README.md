@@ -74,15 +74,6 @@ algae/
 
 Then open: **http://localhost:5173**
 
-## 🔐 Test Credentials
-
-All pre-seeded in the database:
-
-| Role | Email | Password |
-|------|-------|----------|
-| Farmer | raita@gmail.com | 123 |
-| Industrial | mindset@gmail.com | 123456 |
-| Consumer | customer@gmail.com | 123 |
 
 ## 📊 Complete Feature List
 
@@ -121,22 +112,6 @@ All pre-seeded in the database:
 - ✅ REST API integration
 - ✅ Health checks
 
-## 🛑 What Was Removed
-
-❌ Legacy Flask/Jinja2 templates (`templates/` folder)
-❌ Old Flask static assets (`static/css`, `static/js`)
-❌ Legacy Flask monolith (`app.py`)
-❌ Hardcoded database credentials
-❌ Docker and deployment configurations
-
-## ✅ What Was Preserved
-
-✅ MySQL database schema (`db/co2.sql`)
-✅ ML training notebooks
-✅ Training dataset (`algeas.csv`)
-✅ Pre-trained model (`algaemodel.pkl`)
-✅ Product images (`static/products/`)
-✅ Git history (`.git/`)
 
 ## 🔌 API Endpoints
 
@@ -208,13 +183,6 @@ All pre-seeded in the database:
               │   Port 3306  │
               └──────────────┘
 ```
-
-## 🛠️ Customization
-
-- Update colors in `frontend/tailwind.config.js`
-- Add API routes in `backend/src/server.js`
-- Modify ML model in `ai-service/app.py`
-- Update database schema in `db/co2.sql`
 
 ---
 
